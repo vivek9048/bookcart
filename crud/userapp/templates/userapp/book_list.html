@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-4">
+    <h2>Books</h2>
+
+    <!-- View Cart Button -->
+    <div class="mb-3 text-end">
+        <a href="{% url 'view_cart' %}" class="btn btn-success">🛒 View Cart</a>
+    </div>
+
+    <div class="row">
+        {% for book in page_obj %}
+            <div class="col-md-4 my-2">
+                <div class="card">
+                    <div class="card-body">
+                        <h5 class="card-title">{{ book.title }}</h5>
+                        <p class="card-text">Price: ₹{{ book.price }}</p>
+                        <p class="card-text">Quantity: {{ book.quantity }}</p>
+
+                        <td><a href="{% url 'user_book_detail' book.id %}" class="btn btn-primary">View Details</a></td>
+                        <td><a href="{% url 'add_to_cart' book.id %}"   class="btn btn-warning">Add to cart</a></td>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No books available.</p>
+        {% endfor %}
+    </div>
+
+    <!-- Pagination -->
+    <nav>
+        <ul class="pagination">
+            {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}">Previous</a>
+                </li>
+            {% endif %}
+            {% for num in page_obj.paginator.page_range %}
+                <li class="page-item {% if page_obj.number == num %}active{% endif %}">
+                    <a class="page-link" href="?page={{ num }}">{{ num }}</a>
+                </li>
+            {% endfor %}
+            {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}">Next</a>
+                </li>
+            {% endif %}
+        </ul>
+    </nav>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<div class="container mt-4">
+    <h2>Welcome to Your Dashboard, {{ user.username }}!</h2>
+
+    <div class="my-3">
+        <a href="{% url 'user_books' %}" class="btn btn-primary">📚 View Books</a>
+        <a href="{% url 'user_search' %}?q=" class="btn btn-secondary">🔍 Search Books</a>
+    </div>
+</div>
+
+
+</body>
+</html>

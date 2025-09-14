@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+
+<h1>Book details</h1>
+
+<div class="card" style="width: 18rem;">
+    {% if book.image %}
+        <img src="{{ book.image.url }}" class="card-img-top" alt="{{ book.title }}">
+    {% else %}
+        <img src="https://via.placeholder.com/150" class="card-img-top" alt="No image">
+    {% endif %}
+    <div class="card-body">
+        <h5 class="card-title">{{ book.title }}</h5>
+        <p class="card-text">Price: {{ book.price }}</p>
+    </div>
+</div>
+
+
+</div>
+
+</body>
+</html>

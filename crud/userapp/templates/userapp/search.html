@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+{% extends 'base.html' %}
+{% block content %}
+  <h2>Search Books</h2>
+  <form method="get" action="{% url 'user_search' %}">
+    <input type="text" name="q" value="{{ query }}" placeholder="Search by title...">
+    <button type="submit">Search</button>
+  </form>
+
+  {% if books %}
+    <ul>
+      {% for book in books %}
+        <li><a href="{% url 'user_book_detail' book.id %}">{{ book.title }}</a></li>
+      {% endfor %}
+    </ul>
+  {% elif query %}
+    <p>No books found for "{{ query }}".</p>
+  {% endif %}
+{% endblock %}
+
+
+</body>
+</html>

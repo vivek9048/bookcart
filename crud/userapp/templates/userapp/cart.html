@@ -1,0 +1,55 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Your Cart</h2>
+
+    {% if not cart_items %}
+        <p>Your cart is empty.</p>
+    {% else %}
+        <table class="table">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Book Name</th>
+                    <th>Author</th>
+                    <th>Price</th>
+                    <th>Quantity</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in cart_items %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ item.book.title }}</td>
+                    <td>{{ item.book.author }}</td>
+                    <td>₹{{ item.book.price }}</td>
+                    <td>
+                        <a href="{% url 'decrease_quantity' item.id %}" class="btn btn-sm btn-warning">-</a>
+                        {{ item.quantity }}
+                        <a href="{% url 'increase_quantity' item.id %}" class="btn btn-sm btn-success">+</a>
+                    </td>
+                    <td>
+                        <a href="{% url 'remove_cart' item.id %}" class="btn btn-sm btn-danger">Remove</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        <h4>Total: ₹{{ total_price }}</h4>
+
+        <form action="{% url 'create_checkout_session' %}" method="post">
+            {% csrf_token %}
+            <div class="card" style="width: 18rem;">
+                <div class="card-body">
+                    <h5 class="card-title">Total Products: {{ total_items }}</h5>
+                    <button type="submit" class="btn btn-primary">
+                        Checkout
+                    </button>
+                </div>
+            </div>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}
